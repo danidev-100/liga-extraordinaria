@@ -15,6 +15,7 @@ import { ReorderRoundButton } from "@/components/forms/reorder-round-button"
 import { FreeMatchButton } from "@/components/forms/free-match-button"
 import { MakeFreeButton } from "@/components/forms/make-free-button"
 import { RoundNotificationButton } from "@/components/forms/round-notification-button"
+import { RoundQuickNav } from "@/components/admin/round-quick-nav"
 import { formatCalendarDate } from "@/lib/dates"
 
 interface Props {
@@ -248,6 +249,8 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
           </Link>
         ))}
       </div>
+
+      <RoundQuickNav rounds={rounds} />
 
       {/* Match list */}
       {matches.length === 0 ? (

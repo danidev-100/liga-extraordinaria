@@ -18,6 +18,7 @@ import { RoundNotificationButton } from "@/components/forms/round-notification-b
 import { FreeMatchButton } from "@/components/forms/free-match-button"
 import { MakeFreeButton } from "@/components/forms/make-free-button"
 import { findDuplicateEncounters } from "@/lib/matches/encounter"
+import { RoundQuickNav } from "@/components/admin/round-quick-nav"
 import { formatCalendarDate } from "@/lib/dates"
 
 const statusConfig = {
@@ -295,6 +296,8 @@ export default async function MatchesPage({
           </Link>
         ))}
       </div>
+
+      <RoundQuickNav rounds={rounds} />
 
       {/* Duplicate encounter warnings */}
       {duplicateGroupsByCategory.size > 0 && (
