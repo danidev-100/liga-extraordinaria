@@ -10,6 +10,7 @@ import { TeamLogo } from "@/components/ui/team-logo"
 import { Button } from "@/components/ui/button"
 import { rescheduleMatch } from "@/actions/matches"
 import { ResetMatchButton } from "@/components/forms/reset-match-button"
+import { formatCalendarDate } from "@/lib/dates"
 
 const statusConfig = {
   SCHEDULED: { label: "Programado", variant: "secondary" as const, icon: Clock },
@@ -140,7 +141,7 @@ export default async function MatchDetailPage({
           <div className="grid gap-2 sm:grid-cols-2">
             <div>
               <span className="text-sm text-muted-foreground">Fecha:</span>{" "}
-              <span>{new Date(match.date).toLocaleDateString("es-AR")}</span>
+              <span>{formatCalendarDate(match.date)}</span>
             </div>
             <div>
               <span className="text-sm text-muted-foreground">Hora:</span>{" "}

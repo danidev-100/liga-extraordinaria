@@ -14,6 +14,7 @@ import { EmptyState } from "@/components/ui/empty-state"
 import { cn } from "@/lib/utils"
 import { TeamLogo } from "@/components/ui/team-logo"
 import { TeamVsSelector } from "@/components/public/team-vs-selector"
+import { formatCalendarDate } from "@/lib/dates"
 
 interface Props {
   params: Promise<{ slug: string; id: string }>
@@ -261,7 +262,7 @@ export default async function LeagueTeamDetailPage({ params }: Props) {
                         {teamScore != null && opponentScore != null ? `${teamScore} – ${opponentScore}` : "—"}
                       </TableCell>
                       <TableCell className="hidden text-sm text-muted-foreground sm:table-cell">
-                        {match.date.toLocaleDateString("es-AR", { day: "numeric", month: "short", year: "numeric" })}
+                        {formatCalendarDate(match.date, { day: "numeric", month: "short", year: "numeric" })}
                       </TableCell>
                       <TableCell className="hidden text-center text-sm text-muted-foreground md:table-cell">{match.round}</TableCell>
                     </TableRow>

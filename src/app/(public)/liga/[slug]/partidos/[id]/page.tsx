@@ -9,6 +9,7 @@ import { MatchHeader } from "@/components/public/match-header"
 import { MatchTimeline } from "@/components/public/match-timeline"
 import { MatchStats } from "@/components/public/match-stats"
 import { TeamLogo } from "@/components/ui/team-logo"
+import { formatCalendarDate } from "@/lib/dates"
 
 interface Props {
   params: Promise<{ slug: string; id: string }>
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props) {
 
   if (!match) return { title: "Partido no encontrado — Torneo Pro" }
 
-  const matchDate = new Date(match.date).toLocaleDateString("es-AR", {
+  const matchDate = formatCalendarDate(match.date, {
     day: "numeric", month: "short", year: "numeric",
   })
 

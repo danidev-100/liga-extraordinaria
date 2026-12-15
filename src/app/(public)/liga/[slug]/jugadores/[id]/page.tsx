@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/table"
 import { EmptyState } from "@/components/ui/empty-state"
 import { TeamLogo } from "@/components/ui/team-logo"
+import { formatCalendarDate } from "@/lib/dates"
 
 interface Props {
   params: Promise<{ slug: string; id: string }>
@@ -101,8 +102,7 @@ export default async function LeaguePlayerProfilePage({ params }: Props) {
   }
 
 function formatDate(date: Date): string {
-  if (Number.isNaN(new Date(date).getTime())) return "—"
-  return date.toLocaleDateString("es-AR", { day: "numeric", month: "short", year: "numeric" })
+  return formatCalendarDate(date, { day: "numeric", month: "short", year: "numeric" }) || "—"
 }
 
   return (

@@ -5,6 +5,7 @@ import { getLeagueBySlug } from "@/lib/get-league"
 import { Calendar } from "lucide-react"
 import { MatchScheduleFilter } from "@/components/public/match-schedule-filter"
 import { MatchCalendarGrid, buildCalendarWeeks } from "@/components/public/match-calendar-grid"
+import { appTodayParts } from "@/lib/dates"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -27,12 +28,12 @@ async function CalendarContent({
     orderBy: { name: "asc" },
   })
 
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = now.getMonth()
+  const today = appTodayParts()
+  const year = today.y
+  const month = today.m - 1
 
-  const monthStart = new Date(year, month, 1)
-  const monthEnd = new Date(year, month + 1, 0, 23, 59, 59, 999)
+  const monthStart = new Date(Date.UTC(year, month, 1))
+  const monthEnd = new Date(Date.UTC(year, month + 1, 0, 23, 59, 59, 999))
 
   const leagueCategoryIds = categories.map((c) => c.id)
 
@@ -67,7 +68,7 @@ async function CalendarContent({
   )
 
   const weeks = buildCalendarWeeks(year, month, visibleMatches)
-  const monthName = now.toLocaleDateString("es-AR", { month: "long", year: "numeric" })
+  const monthName = new Date(Date.UTC(year, month, 1, 12)).toLocaleDateString("es-AR", { month: "long", year: "numeric", timeZone: "UTC" })
 
   return (
     <div className="relative space-y-6">
