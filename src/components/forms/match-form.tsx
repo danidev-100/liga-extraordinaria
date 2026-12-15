@@ -26,6 +26,7 @@ import {
 import { Loader2 } from "lucide-react"
 import { matchSchema, type MatchFormData } from "@/lib/validations/match"
 import { createMatch, updateMatch, getMatchFormData } from "@/actions/matches"
+import { roundAnchorHref } from "@/lib/navigation"
 
 interface CategoryOption {
   id: string
@@ -51,9 +52,11 @@ interface MatchFormProps {
     visitorTeamId: string
     round: number
   }
+  /** Relative URL of the list that opened this form; the update returns there at the round anchor. */
+  returnTo?: string
 }
 
-export function MatchForm({ initialData }: MatchFormProps) {
+export function MatchForm({ initialData, returnTo }: MatchFormProps) {
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [categories, setCategories] = useState<CategoryOption[]>([])
@@ -115,14 +118,9 @@ export function MatchForm({ initialData }: MatchFormProps) {
             ? `Partido actualizado · se reacomodaron ${result.relocated} partido${result.relocated !== 1 ? "s" : ""} para evitar cruces repetidos`
             : "Partido actualizado exitosamente",
         )
-        // Volver a la vista desde la que se abrió el partido (la jornada/fecha
-        // con sus filtros y scroll) en lugar de la lista completa de fechas.
-        if (window.history.length > 1) {
-          router.back()
-        } else {
-          router.push("/admin/matches")
-          router.refresh()
-        }
+        // Volver a la lista que abrió el formulario, directo en la fecha
+        // (ronda) del partido editado, en lugar de la lista completa arriba.
+        router.push(roundAnchorHref(returnTo, Number(data.round)))
         return
       }
       await createMatch(data)

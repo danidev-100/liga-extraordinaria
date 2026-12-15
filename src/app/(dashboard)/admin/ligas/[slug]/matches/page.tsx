@@ -49,6 +49,12 @@ const statusConfig = {
   },
 }
 
+function scopedMatchesPath(slug: string, categoryId?: string): string {
+  return categoryId
+    ? `/admin/ligas/${slug}/matches?categoryId=${encodeURIComponent(categoryId)}`
+    : `/admin/ligas/${slug}/matches`
+}
+
 export default async function ScopedMatchesPage({ params, searchParams }: Props) {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
@@ -275,7 +281,7 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
             })()
 
             return (
-              <section key={round} className="space-y-3">
+              <section key={round} id={`fecha-${round}`} className="scroll-mt-24 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-muted text-sm font-bold text-foreground">
                     {round}
@@ -383,7 +389,7 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
 
                         {/* Right: actions */}
                         <div className="flex flex-wrap items-center gap-2">
-                          <Link href={`/admin/matches/${match.id}`} className="grow sm:grow-0">
+                          <Link href={`/admin/matches/${match.id}?returnTo=${encodeURIComponent(scopedMatchesPath(slug, categoryId))}`} className="grow sm:grow-0">
                             <Button
                               variant={
                                 match.status === "SCHEDULED" ? "default" : "outline"
