@@ -15,6 +15,7 @@ import { ReorderRoundButton } from "@/components/forms/reorder-round-button"
 import { FreeMatchButton } from "@/components/forms/free-match-button"
 import { MakeFreeButton } from "@/components/forms/make-free-button"
 import { RoundNotificationButton } from "@/components/forms/round-notification-button"
+import { RoundQuickNav } from "@/components/admin/round-quick-nav"
 import { formatCalendarDate } from "@/lib/dates"
 
 interface Props {
@@ -47,6 +48,12 @@ const statusConfig = {
     icon: CalendarClock,
     borderClass: "border-l-amber-500/60",
   },
+}
+
+function scopedMatchesPath(slug: string, categoryId?: string): string {
+  return categoryId
+    ? `/admin/ligas/${slug}/matches?categoryId=${encodeURIComponent(categoryId)}`
+    : `/admin/ligas/${slug}/matches`
 }
 
 export default async function ScopedMatchesPage({ params, searchParams }: Props) {
@@ -243,6 +250,8 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
         ))}
       </div>
 
+      <RoundQuickNav rounds={rounds} />
+
       {/* Match list */}
       {matches.length === 0 ? (
         <div className="flex items-center justify-center rounded-lg border border-dashed border-border py-16">
@@ -275,7 +284,7 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
             })()
 
             return (
-              <section key={round} className="space-y-3">
+              <section key={round} id={`fecha-${round}`} className="scroll-mt-24 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-muted text-sm font-bold text-foreground">
                     {round}
@@ -383,7 +392,7 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
 
                         {/* Right: actions */}
                         <div className="flex flex-wrap items-center gap-2">
-                          <Link href={`/admin/matches/${match.id}`} className="grow sm:grow-0">
+                          <Link href={`/admin/matches/${match.id}?returnTo=${encodeURIComponent(scopedMatchesPath(slug, categoryId))}`} className="grow sm:grow-0">
                             <Button
                               variant={
                                 match.status === "SCHEDULED" ? "default" : "outline"

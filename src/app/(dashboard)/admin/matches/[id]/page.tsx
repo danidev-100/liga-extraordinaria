@@ -21,13 +21,16 @@ const statusConfig = {
 
 export default async function MatchDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ returnTo?: string }>
 }) {
   const session = await auth()
   if (!session?.user?.id) return null
 
   const { id } = await params
+  const { returnTo } = await searchParams
 
   const match = await db.match.findUnique({
     where: { id },
@@ -256,6 +259,7 @@ export default async function MatchDetailPage({
           </CardHeader>
           <CardContent>
             <MatchForm
+              returnTo={returnTo}
               initialData={{
                 id: match.id,
                 categoryId: match.categoryId,
