@@ -115,10 +115,18 @@ export function MatchForm({ initialData }: MatchFormProps) {
             ? `Partido actualizado · se reacomodaron ${result.relocated} partido${result.relocated !== 1 ? "s" : ""} para evitar cruces repetidos`
             : "Partido actualizado exitosamente",
         )
-      } else {
-        await createMatch(data)
-        toast.success("Partido creado exitosamente")
+        // Volver a la vista desde la que se abrió el partido (la jornada/fecha
+        // con sus filtros y scroll) en lugar de la lista completa de fechas.
+        if (window.history.length > 1) {
+          router.back()
+        } else {
+          router.push("/admin/matches")
+          router.refresh()
+        }
+        return
       }
+      await createMatch(data)
+      toast.success("Partido creado exitosamente")
       router.push("/admin/matches")
       router.refresh()
     } catch (error) {

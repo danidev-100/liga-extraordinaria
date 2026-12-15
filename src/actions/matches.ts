@@ -299,6 +299,15 @@ export async function updateMatch(id: string, data: MatchUpdateData, slug?: stri
   const match = await db.match.findUnique({ where: { id } })
 
   revalidatePath("/admin/matches")
+  revalidatePath("/admin/standings")
+  const league = await db.league.findFirst({
+    where: { categories: { some: { id: effCategoryId } } },
+    select: { slug: true },
+  })
+  if (league) {
+    revalidatePath(`/admin/ligas/${league.slug}/matches`)
+    revalidatePath(`/admin/ligas/${league.slug}/standings`)
+  }
   return { match, relocated: repairChanges.length }
 }
 

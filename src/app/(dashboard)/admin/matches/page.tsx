@@ -18,6 +18,7 @@ import { RoundNotificationButton } from "@/components/forms/round-notification-b
 import { FreeMatchButton } from "@/components/forms/free-match-button"
 import { MakeFreeButton } from "@/components/forms/make-free-button"
 import { findDuplicateEncounters } from "@/lib/matches/encounter"
+import { formatCalendarDate } from "@/lib/dates"
 
 const statusConfig = {
   SCHEDULED: {
@@ -452,7 +453,7 @@ export default async function MatchesPage({
 
                           {/* Details */}
                           <p className="text-sm text-muted-foreground break-words">
-                            {new Date(match.date).toLocaleDateString("es-AR")} —{" "}
+                            {formatCalendarDate(match.date)} —{" "}
                             {match.time}
                             <span className="mx-1.5">·</span>
                             {match.court.venue.name} · {match.court.name}

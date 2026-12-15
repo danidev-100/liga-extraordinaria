@@ -15,6 +15,7 @@ import { ReorderRoundButton } from "@/components/forms/reorder-round-button"
 import { FreeMatchButton } from "@/components/forms/free-match-button"
 import { MakeFreeButton } from "@/components/forms/make-free-button"
 import { RoundNotificationButton } from "@/components/forms/round-notification-button"
+import { formatCalendarDate } from "@/lib/dates"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -371,7 +372,7 @@ export default async function ScopedMatchesPage({ params, searchParams }: Props)
 
                           {/* Details */}
                           <p className="text-sm text-muted-foreground break-words">
-                            {new Date(match.date).toLocaleDateString("es-AR")} —{" "}
+                            {formatCalendarDate(match.date)} —{" "}
                             {match.time}
                             <span className="mx-1.5">·</span>
                             {match.court.venue.name} · {match.court.name}

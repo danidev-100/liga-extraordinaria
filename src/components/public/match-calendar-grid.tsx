@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
+import { dateKeyOf } from "@/lib/dates"
 
 interface MatchCalendarMatch {
   id: string
@@ -195,14 +196,8 @@ export function buildCalendarWeeks(
       const dayMonth = dayDate.getMonth()
       const dayOfMonth = dayDate.getDate()
 
-      const dayMatches = matches.filter((m) => {
-        const mDate = new Date(m.date)
-        return (
-          mDate.getFullYear() === dayDate.getFullYear() &&
-          mDate.getMonth() === dayDate.getMonth() &&
-          mDate.getDate() === dayDate.getDate()
-        )
-      })
+      const dayKey = `${dayDate.getFullYear()}-${String(dayDate.getMonth() + 1).padStart(2, "0")}-${String(dayDate.getDate()).padStart(2, "0")}`
+      const dayMatches = matches.filter((m) => dateKeyOf(m.date) === dayKey)
 
       days.push({
         date: dayDate,

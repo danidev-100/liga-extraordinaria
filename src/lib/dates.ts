@@ -64,3 +64,67 @@ export function formatDateDDMMYYYY(value: Date | string | null | undefined): str
   const dd = String(p.d).padStart(2, "0")
   return `${dd}/${mm}/${p.y}`
 }
+/** Zona horaria de la liga: "hoy" se decide siempre en hora argentina. */
+export const APP_TIME_ZONE = "America/Argentina/Buenos_Aires"
+
+/**
+ * Devuelve la clave de día de calendario "YYYY-MM-DD" del dato almacenado
+ * (sin corrimiento de zona horaria), o `null` si no es una fecha válida.
+ */
+export function dateKeyOf(value: Date | string | null | undefined): string | null {
+  const p = datePartsOf(value)
+  if (!p) return null
+  return `${p.y}-${String(p.m).padStart(2, "0")}-${String(p.d).padStart(2, "0")}`
+}
+
+/**
+ * Devuelve la clave "YYYY-MM-DD" del día local de un `Date` del entorno actual
+ * (por ejemplo "hoy" en el navegador del usuario).
+ */
+export function localDateKey(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, "0")
+  const d = String(date.getDate()).padStart(2, "0")
+  return `${y}-${m}-${d}`
+}
+
+/**
+ * Partes del día calendario actual en la zona horaria de la liga,
+ * independientemente de la zona del servidor.
+ */
+export function appTodayParts(now: Date = new Date()): { y: number; m: number; d: number } {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: APP_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now)
+  const pick = (type: string) => Number(parts.find((p) => p.type === type)?.value)
+  return { y: pick("year"), m: pick("month"), d: pick("day") }
+}
+
+/**
+ * Medianoche UTC del día de hoy en la zona de la liga. Coincide con cómo se
+ * guardan las fechas de partido ("YYYY-MM-DD" → medianoche UTC), así que
+ * sirve para comparar contra la columna `date`.
+ */
+export function appTodayDate(now: Date = new Date()): Date {
+  const { y, m, d } = appTodayParts(now)
+  return new Date(Date.UTC(y, m - 1, d))
+}
+
+/**
+ * Formatea una fecha de calendario almacenada (medianoche UTC) con las opciones
+ * de `toLocaleDateString`, sin corrimiento de zona horaria.
+ */
+export function formatCalendarDate(
+  value: Date | string | null | undefined,
+  options: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" },
+  locale = "es-AR",
+): string {
+  const p = datePartsOf(value)
+  if (!p) return ""
+  const date = new Date(Date.UTC(p.y, p.m - 1, p.d, 12))
+  if (Number.isNaN(date.getTime())) return ""
+  return date.toLocaleDateString(locale, { ...options, timeZone: "UTC" })
+}

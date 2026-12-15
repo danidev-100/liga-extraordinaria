@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { TeamLogo } from "@/components/ui/team-logo"
 import { cn } from "@/lib/utils"
 import { getLeastConceded } from "@/lib/analytics"
+import { appTodayDate, formatCalendarDate } from "@/lib/dates"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -29,8 +30,7 @@ export default async function LeagueHomePage({ params }: Props) {
   const league = await getLeagueBySlug(slug)
   if (!league) notFound()
 
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const today = appTodayDate()
 
   const [
     categoryCount,
@@ -100,7 +100,7 @@ export default async function LeagueHomePage({ params }: Props) {
   ]
 
   function formatDate(d: Date) {
-    return new Date(d).toLocaleDateString("es-AR", { weekday: "short", day: "numeric", month: "short" })
+    return formatCalendarDate(d, { weekday: "short", day: "numeric", month: "short" })
   }
 
   return (

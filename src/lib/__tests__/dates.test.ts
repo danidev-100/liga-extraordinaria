@@ -76,3 +76,56 @@ describe("formatDateDDMMYYYY", () => {
     expect(formatDateDDMMYYYY("not-a-date")).toBe("")
   })
 })
+import { dateKeyOf, localDateKey, appTodayParts, appTodayDate, formatCalendarDate } from "@/lib/dates"
+
+describe("dateKeyOf", () => {
+  it("returns the stored calendar day without timezone shift", () => {
+    expect(dateKeyOf(new Date("2026-03-15T00:00:00.000Z"))).toBe("2026-03-15")
+    expect(dateKeyOf("2026-03-15T00:00:00.000Z")).toBe("2026-03-15")
+    expect(dateKeyOf("2026-03-15")).toBe("2026-03-15")
+    expect(dateKeyOf("2026-03-01T00:00:00.000Z")).toBe("2026-03-01")
+  })
+
+  it("returns null for missing or invalid values", () => {
+    expect(dateKeyOf(null)).toBeNull()
+    expect(dateKeyOf(undefined)).toBeNull()
+    expect(dateKeyOf("not-a-date")).toBeNull()
+  })
+})
+
+describe("formatCalendarDate", () => {
+  const dmy = { day: "numeric", month: "2-digit", year: "numeric" } as const
+
+  it("formats the stored calendar day without rolling back a day", () => {
+    expect(formatCalendarDate("2026-03-15T00:00:00.000Z", dmy)).toBe("15/03/2026")
+    expect(formatCalendarDate(new Date("2026-03-15T00:00:00.000Z"), dmy)).toBe("15/03/2026")
+  })
+
+  it("keeps the first of the month in that month", () => {
+    expect(formatCalendarDate("2026-03-01T00:00:00.000Z", dmy)).toBe("1/03/2026")
+  })
+
+  it("derives the weekday from the stored day", () => {
+    expect(formatCalendarDate("2026-03-15T00:00:00.000Z", { weekday: "long" })).toBe("domingo")
+  })
+
+  it("returns an empty string for missing or invalid values", () => {
+    expect(formatCalendarDate(null, dmy)).toBe("")
+    expect(formatCalendarDate(undefined, dmy)).toBe("")
+    expect(formatCalendarDate("not-a-date", dmy)).toBe("")
+  })
+})
+
+describe("localDateKey", () => {
+  it("returns the local calendar day of a local date", () => {
+    expect(localDateKey(new Date(2026, 2, 15, 23, 30))).toBe("2026-03-15")
+  })
+})
+
+describe("appTodayParts / appTodayDate", () => {
+  it("uses the Argentina calendar day even when UTC is already the next day", () => {
+    const now = new Date("2026-03-16T01:00:00.000Z") // 22:00 on 2026-03-15 in Argentina
+    expect(appTodayParts(now)).toEqual({ y: 2026, m: 3, d: 15 })
+    expect(appTodayDate(now).toISOString()).toBe("2026-03-15T00:00:00.000Z")
+  })
+})

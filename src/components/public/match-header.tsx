@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Calendar, Clock, MapPin, Sparkles } from "lucide-react"
 import { TeamLogo } from "@/components/ui/team-logo"
+import { formatCalendarDate } from "@/lib/dates"
 
 interface TeamBrief {
   id: string
@@ -44,7 +45,6 @@ export function MatchHeader({
   leagueSlug,
 }: MatchHeaderProps) {
   const statusInfo = statusConfig[status]
-  const matchDate = new Date(date)
   const isPlaying = status === "PLAYING"
   const isFinished = status === "FINISHED"
   const hasScore = isFinished && localScore != null && visitorScore != null
@@ -81,7 +81,7 @@ export function MatchHeader({
           )}
           <span className="inline-flex items-center gap-1">
             <Calendar className="h-3 w-3" />
-            {matchDate.toLocaleDateString("es-AR", {
+            {formatCalendarDate(date, {
               weekday: "long",
               day: "numeric",
               month: "long",

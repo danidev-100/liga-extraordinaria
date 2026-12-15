@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { MatchScheduleFilter } from "@/components/public/match-schedule-filter"
 import { MatchRoundFilter } from "@/components/public/match-round-filter"
 import { buildScheduleHref, parseFechaParam } from "@/lib/schedule-params"
+import { dateKeyOf, formatCalendarDate, localDateKey } from "@/lib/dates"
 import { cn } from "@/lib/utils"
 import { TeamLogo } from "@/components/ui/team-logo"
 import { GoalBall, CardIcon } from "@/components/ui/card-icons"
@@ -298,10 +299,7 @@ export function MatchScheduleView({
                     const status = statusConfig[match.status]
                     const isFinished = match.status === "FINISHED"
                     const isPlaying = match.status === "PLAYING"
-                    const matchDate = new Date(match.date)
-                    const today = new Date()
-                    today.setHours(0, 0, 0, 0)
-                    const isToday = matchDate.toDateString() === today.toDateString()
+                    const isToday = dateKeyOf(match.date) === localDateKey(new Date())
                     const matchGoals = goalsByMatch[match.id] ?? []
                     const matchCards = cardsByMatch[match.id] ?? []
 
@@ -342,7 +340,7 @@ export function MatchScheduleView({
                               </span>
                             )}
                             <span>
-                              {matchDate.toLocaleDateString("es-AR", {
+                              {formatCalendarDate(match.date, {
                                 weekday: "short", day: "numeric", month: "short",
                               })}
                             </span>

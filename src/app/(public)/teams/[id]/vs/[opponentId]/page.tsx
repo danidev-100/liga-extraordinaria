@@ -14,6 +14,7 @@ import {
 import { EmptyState } from "@/components/ui/empty-state"
 import { cn } from "@/lib/utils"
 import { TeamLogo } from "@/components/ui/team-logo"
+import { formatCalendarDate } from "@/lib/dates"
 
 export const metadata = {
   title: "Enfrentamiento directo — Torneo Pro",
@@ -242,7 +243,7 @@ export default async function VsPage({ params }: PageProps) {
                   return (
                     <TableRow key={match.id} className="transition-colors hover:bg-muted/40">
                       <TableCell className="hidden text-sm text-muted-foreground sm:table-cell">
-                        {match.date.toLocaleDateString("es-AR", {
+                        {formatCalendarDate(match.date, {
                           day: "numeric",
                           month: "short",
                           year: "numeric",

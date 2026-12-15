@@ -2,6 +2,7 @@
 
 import { auth } from "@/lib/auth"
 import db from "@/lib/db"
+import { formatCalendarDate } from "@/lib/dates"
 
 export async function getFixtureData(categoryId: string) {
   const session = await auth()
@@ -46,7 +47,7 @@ export async function getFixtureData(categoryId: string) {
       matches: grouped[r].map((m) => ({
         local: m.localTeam.shortName,
         visitor: m.visitorTeam.shortName,
-        date: m.date.toLocaleDateString("es-AR"),
+        date: formatCalendarDate(m.date),
         time: m.time,
         court: `${m.court.venue.name} · ${m.court.name}`,
         status: m.status === "FINISHED" && m.localScore != null
